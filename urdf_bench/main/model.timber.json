@@ -1,0 +1,309 @@
+{
+  "timber_ir_version": "0.1",
+  "pipeline": [
+    {
+      "stage_name": "kinematics",
+      "stage_type": "kinematics",
+      "joints": [
+        {
+          "name": "shoulder_pan_joint",
+          "joint_type": "revolute",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin_xyz": [
+            0.0,
+            0.0,
+            0.089159
+          ],
+          "origin_rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "base_link",
+          "child": "shoulder_link",
+          "limit_lower": -6.28318530718,
+          "limit_upper": 6.28318530718
+        },
+        {
+          "name": "shoulder_lift_joint",
+          "joint_type": "revolute",
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "origin_xyz": [
+            0.0,
+            0.13585,
+            0.0
+          ],
+          "origin_rpy": [
+            0.0,
+            1.57079632679,
+            0.0
+          ],
+          "parent": "shoulder_link",
+          "child": "upper_arm_link",
+          "limit_lower": -6.28318530718,
+          "limit_upper": 6.28318530718
+        },
+        {
+          "name": "elbow_joint",
+          "joint_type": "revolute",
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "origin_xyz": [
+            0.0,
+            -0.1197,
+            0.425
+          ],
+          "origin_rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "upper_arm_link",
+          "child": "forearm_link",
+          "limit_lower": -3.14159265359,
+          "limit_upper": 3.14159265359
+        },
+        {
+          "name": "wrist_1_joint",
+          "joint_type": "revolute",
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "origin_xyz": [
+            0.0,
+            0.0,
+            0.39225
+          ],
+          "origin_rpy": [
+            0.0,
+            1.57079632679,
+            0.0
+          ],
+          "parent": "forearm_link",
+          "child": "wrist_1_link",
+          "limit_lower": -6.28318530718,
+          "limit_upper": 6.28318530718
+        },
+        {
+          "name": "wrist_2_joint",
+          "joint_type": "revolute",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin_xyz": [
+            0.0,
+            0.093,
+            0.0
+          ],
+          "origin_rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "wrist_1_link",
+          "child": "wrist_2_link",
+          "limit_lower": -6.28318530718,
+          "limit_upper": 6.28318530718
+        },
+        {
+          "name": "wrist_3_joint",
+          "joint_type": "revolute",
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "origin_xyz": [
+            0.0,
+            0.0,
+            0.09465
+          ],
+          "origin_rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": "wrist_2_link",
+          "child": "wrist_3_link",
+          "limit_lower": -6.28318530718,
+          "limit_upper": 6.28318530718
+        }
+      ],
+      "base_link": "base_link",
+      "end_effector": "wrist_3_link"
+    }
+  ],
+  "schema": {
+    "input_fields": [
+      {
+        "name": "q0",
+        "dtype": "float32",
+        "index": 0,
+        "nullable": false
+      },
+      {
+        "name": "q1",
+        "dtype": "float32",
+        "index": 1,
+        "nullable": false
+      },
+      {
+        "name": "q2",
+        "dtype": "float32",
+        "index": 2,
+        "nullable": false
+      },
+      {
+        "name": "q3",
+        "dtype": "float32",
+        "index": 3,
+        "nullable": false
+      },
+      {
+        "name": "q4",
+        "dtype": "float32",
+        "index": 4,
+        "nullable": false
+      },
+      {
+        "name": "q5",
+        "dtype": "float32",
+        "index": 5,
+        "nullable": false
+      }
+    ],
+    "output_fields": [
+      {
+        "name": "t0",
+        "dtype": "float32",
+        "index": 0,
+        "nullable": false
+      },
+      {
+        "name": "t1",
+        "dtype": "float32",
+        "index": 1,
+        "nullable": false
+      },
+      {
+        "name": "t2",
+        "dtype": "float32",
+        "index": 2,
+        "nullable": false
+      },
+      {
+        "name": "t3",
+        "dtype": "float32",
+        "index": 3,
+        "nullable": false
+      },
+      {
+        "name": "t4",
+        "dtype": "float32",
+        "index": 4,
+        "nullable": false
+      },
+      {
+        "name": "t5",
+        "dtype": "float32",
+        "index": 5,
+        "nullable": false
+      },
+      {
+        "name": "t6",
+        "dtype": "float32",
+        "index": 6,
+        "nullable": false
+      },
+      {
+        "name": "t7",
+        "dtype": "float32",
+        "index": 7,
+        "nullable": false
+      },
+      {
+        "name": "t8",
+        "dtype": "float32",
+        "index": 8,
+        "nullable": false
+      },
+      {
+        "name": "t9",
+        "dtype": "float32",
+        "index": 9,
+        "nullable": false
+      },
+      {
+        "name": "t10",
+        "dtype": "float32",
+        "index": 10,
+        "nullable": false
+      },
+      {
+        "name": "t11",
+        "dtype": "float32",
+        "index": 11,
+        "nullable": false
+      },
+      {
+        "name": "t12",
+        "dtype": "float32",
+        "index": 12,
+        "nullable": false
+      },
+      {
+        "name": "t13",
+        "dtype": "float32",
+        "index": 13,
+        "nullable": false
+      },
+      {
+        "name": "t14",
+        "dtype": "float32",
+        "index": 14,
+        "nullable": false
+      },
+      {
+        "name": "t15",
+        "dtype": "float32",
+        "index": 15,
+        "nullable": false
+      }
+    ]
+  },
+  "metadata": {
+    "source_framework": "urdf",
+    "source_framework_version": "1.0",
+    "source_artifact_hash": "",
+    "feature_names": [
+      "q0",
+      "q1",
+      "q2",
+      "q3",
+      "q4",
+      "q5"
+    ],
+    "feature_importances": [],
+    "objective_name": "forward_kinematics",
+    "training_params": {
+      "robot_name": "simple_6dof",
+      "source": "urdf_bench/main/ur5e.urdf"
+    },
+    "compilation_hints": {}
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "timber_audit_report_version": "0.1",
+  "input": {
+    "artifact_hash_sha256": "2ae8ad16e58663df5daf612bf0ff70c811a7f4aa5599c9dbe5368c2104bc7940",
+    "artifact_path": "urdf_bench/main/ur5e.urdf",
+    "format": "urdf"
+  },
+  "compiler": {
+    "timber_version": "0.5.0",
+    "target_spec": {},
+    "compiled_at": "2026-03-15T09:38:48.192949+00:00",
+    "deterministic": true
+  },
+  "model_summary": {
+    "n_stages": 1,
+    "stages": [
+      "kinematics"
+    ],
+    "n_input_features": 6,
+    "n_outputs": 16,
+    "source_framework": "urdf"
+  },
+  "optimization": {
+    "total_passes": 5,
+    "passes_applied": 1,
+    "total_duration_ms": 1.2,
+    "pass_details": [
+      {
+        "name": "dead_leaf_elimination",
+        "changed": false,
+        "duration_ms": 0.0,
+        "details": {
+          "skipped": "no tree ensemble found"
+        }
+      },
+      {
+        "name": "constant_feature_detection",
+        "changed": false,
+        "duration_ms": 0.0,
+        "details": {
+          "skipped": "no tree ensemble found"
+        }
+      },
+      {
+        "name": "threshold_quantization",
+        "changed": false,
+        "duration_ms": 0.0,
+        "details": {
+          "skipped": "no tree ensemble found"
+        }
+      },
+      {
+        "name": "pipeline_fusion",
+        "changed": false,
+        "duration_ms": 0.0,
+        "details": {
+          "skipped": "fewer than 2 pipeline stages"
+        }
+      },
+      {
+        "name": "vectorization_analysis",
+        "changed": true,
+        "duration_ms": 0.01,
+        "details": {
+          "trees_analyzed": 0,
+          "groups_found": 0,
+          "hint": "VectorizationHint(structure_groups=[], feature_access_orders={}, recommended_batch_tile=4, uniform_depth=False, max_feature_accessed=0, feature_frequencies={})"
+        }
+      }
+    ]
+  },
+  "pruning_summary": {},
+  "quantization_decisions": {
+    "skipped": "no tree ensemble found"
+  },
+  "calibration_stats": {},
+  "output": {
+    "artifact_hash_sha256": "143287d4f888485fcd67c0511547e24a62d869a9db94efa4593e67e0706b247e",
+    "files": [
+      "urdf_bench/main/model.c",
+      "urdf_bench/main/model.h",
+      "urdf_bench/main/model_data.c",
+      "urdf_bench/main/CMakeLists.txt",
+      "urdf_bench/main/Makefile"
+    ]
+  }
+}

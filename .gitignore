@@ -8,6 +8,14 @@ timber/
 **/build/
 **/managed_components/
 
+# Clangd cache
+**/.cache/
+
+# QEMU and build logs (reproducible via run_all.sh)
+**/qemu_out*.log
+**/build_out.log
+**/qemu_rerun.log
+
 # Python
 __pycache__/
 *.pyc

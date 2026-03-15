@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "run_date": "2026-03-15",
+    "platform": "ESP32 (QEMU emulation, esp-develop-9.2.2)",
+    "idf_version": "v6.1-dev-2938-g",
+    "cpu_freq_mhz": 160,
+    "compiler_optimization": "-Og (IDF default, consistent across all benchmarks)",
+    "iterations": 10000,
+    "warmup": 1000,
+    "replicates": 5,
+    "replicate_method": "Fresh QEMU boot per replicate for timing isolation",
+    "notes": "All loops use volatile sink to prevent dead-code elimination. Benchmarks cycle through diverse input vectors (zeros, ones, alternating, spread) to avoid single-input bias."
+  },
+  "experiment_1_classical_ml": {
+    "description": "XGBoost Breast Cancer (50 trees, depth 4, 30 features) vs TFLite Micro 2-layer NN proxy",
+    "input_vectors": 4,
+    "timber": {
+      "latency_us_mean": 112.50,
+      "latency_us_std": 6.76,
+      "ram_usage_bytes": 0,
+      "binary_size_bytes": 161280,
+      "predictions": {
+        "input_0_zeros": 0.9820,
+        "input_1_ones": 0.6333,
+        "input_2_alternating": 0.9851,
+        "input_3_spread": 0.1276
+      }
+    },
+    "tflite_micro": {
+      "description": "2-layer NN proxy (TFLite does not support XGBoost natively)",
+      "latency_us_mean": 84.00,
+      "latency_us_std": 1.33,
+      "ram_usage_bytes": 65540,
+      "binary_size_bytes": 182704,
+      "predictions": {
+        "input_0_zeros": 0.5000,
+        "input_1_ones": 0.0632,
+        "input_2_alternating": 0.2318,
+        "input_3_spread": 0.0000
+      }
+    },
+    "timber_advantage": {
+      "ram_savings_bytes": 65540,
+      "binary_size_reduction_pct": 11.7,
+      "latency_note": "TFLite NN proxy is 25% faster in latency (NNs have input-independent compute cost; tree models have input-dependent branching). Not a like-for-like model comparison."
+    }
+  },
+  "experiment_2_urdf_fk": {
+    "description": "6-DOF UR5e Arm Forward Kinematics",
+    "joint_configs_tested": 3,
+    "joint_configs": [
+      [0.0, -1.57, 1.57, 0.0, 1.57, 0.0],
+      [0.5, -0.78, 0.78, 0.5, -0.78, 0.5],
+      [1.0, -2.5, 2.0, -1.0, 0.0, 3.0]
+    ],
+    "timber": {
+      "latency_us_mean": 55.46,
+      "latency_us_std": 1.80,
+      "position_xyz": [0.3926, 0.1091, 0.4195]
+    },
+    "handwritten_baseline": {
+      "description": "URDF-style transforms (origin xyz/rpy + axis-angle rotation)",
+      "latency_us_mean": 88.06,
+      "latency_us_std": 2.34,
+      "position_xyz": [0.3926, 0.1091, 0.4195]
+    },
+    "all_configs_match": true,
+    "timber_speedup_vs_baseline": 1.59
+  },
+  "experiment_3_scaling_study": {
+    "description": "XGBoost models (50 trees, 30 features, trained on 10k samples, fixed zero-vector input)",
+    "replicates_per_depth": 5,
+    "results": [
+      { "max_depth": 2,  "binary_size_bytes": 151440, "latency_us_mean": 88.21,  "latency_us_std": 3.54,  "ram_usage_bytes": 0 },
+      { "max_depth": 4,  "binary_size_bytes": 185888, "latency_us_mean": 94.57,  "latency_us_std": 2.50,  "ram_usage_bytes": 0 },
+      { "max_depth": 6,  "binary_size_bytes": 231472, "latency_us_mean": 103.51, "latency_us_std": 12.26, "ram_usage_bytes": 0 },
+      { "max_depth": 8,  "binary_size_bytes": 319472, "latency_us_mean": 120.00, "latency_us_std": 4.17,  "ram_usage_bytes": 0 },
+      { "max_depth": 10, "binary_size_bytes": 383456, "latency_us_mean": 121.11, "latency_us_std": 3.04,  "ram_usage_bytes": 0 }
+    ]
+  },
+  "validation": {
+    "tolerance": 0.05,
+    "note": "float32 tree traversal in Timber vs float64 in Python XGBoost. Max observed delta is 0.026 (input_1, all-ones) due to threshold comparisons near 1.0.",
+    "predictions": [
+      { "input": "input_0 (zeros)",       "python": 0.9820, "timber": 0.9820, "delta": 0.0000, "pass": true },
+      { "input": "input_1 (ones)",        "python": 0.6071, "timber": 0.6333, "delta": 0.0262, "pass": true },
+      { "input": "input_2 (alternating)", "python": 0.9851, "timber": 0.9851, "delta": 0.0000, "pass": true },
+      { "input": "input_3 (spread)",      "python": 0.1276, "timber": 0.1276, "delta": 0.0000, "pass": true }
+    ],
+    "urdf_fk_all_3_configs_match": true,
+    "urdf_fk_tolerance": 1e-4
+  }
+}
