@@ -1,0 +1,28 @@
+# ESP-IDF toolchain and TFLite Micro source (large, external dependencies)
+esp/
+
+# Timber compiler (tracked as git submodule)
+timber/
+
+# Build artifacts
+**/build/
+**/managed_components/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Claude Code local settings
+.claude/
